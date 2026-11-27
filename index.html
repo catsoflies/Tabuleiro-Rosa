@@ -1,48 +1,80 @@
-<!doctype html>
-<html lang="pt-BR" data-theme="light">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <title>Modelo de Jogo — Jogos VR</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="app">
-      <header class="top">
-        <div>
-          <span class="kicker">Modelo</span>
-          <h1 id="title">Clique no Alvo</h1>
-          <p class="subtitle">Troque este jogo pelo seu. O contrato já está pronto.</p>
-        </div>
-        <button id="restart" class="btn" type="button">Reiniciar</button>
-      </header>
-
-      <main>
-        <div class="hud">
-          <span class="pill">Alvos: <strong id="score">0</strong>/<span id="total">10</span></span>
-          <span class="pill">Tempo: <strong id="timer">0,0s</strong></span>
-        </div>
-
-        <div id="board" class="board" aria-label="Área do jogo">
-          <p id="start-hint" class="start-hint">Clique no alvo para começar</p>
-        </div>
-      </main>
-
-      <footer class="bottom">
-        <p>Este é o arquivo <code>game.js</code>. Leia os comentários e adapte.</p>
-      </footer>
-    </div>
-
-    <div id="result" class="overlay" hidden>
-      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
-        <div class="modal-icon" aria-hidden="true">🎯</div>
-        <h2 id="result-title">Muito bem!</h2>
-        <p id="result-text">Você concluiu o jogo.</p>
-        <button id="play-again" class="btn btn-primary full" type="button">Jogar de novo</button>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tabuleiro Rosa - Jogo de Frações</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container-principal">
+    <!-- Cabeçalho com título, rodada e tema -->
+    <header class="cabecalho">
+      <div class="titulo-area">
+        <h1>Tabuleiro Rosa</h1>
+        <span class="subtitulo">Frações no estilo Block Blast</span>
       </div>
+      <div class="controles-topo">
+        <span id="badge-rodada" class="badge">Rodada 1/8</span>
+        <span id="badge-pontos" class="badge">Pontos: 0</span>
+        <button id="btn-tema" class="btn-secundario" type="button" aria-label="Alternar tema claro ou escuro">
+          Tema
+        </button>
+      </div>
+    </header>
+
+    <!-- Painel do desafio de fração da rodada -->
+    <section class="painel-desafio" aria-live="polite">
+      <div class="meta-fracao">
+        <span class="rotulo-meta">Meta da rodada:</span>
+        <strong id="texto-meta" class="valor-meta">Preencha 1/2 do tabuleiro (8 de 16 casas)</strong>
+      </div>
+      <div class="barra-progresso-container" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barra-progresso-wrap">
+        <div id="barra-progresso" class="barra-progresso"></div>
+      </div>
+      <div class="status-casas">
+        <span id="texto-casas-atuais">Ocupado: 0/16 (0)</span>
+        <button id="btn-validar" class="btn-primario" type="button">Conferir Fração</button>
+      </div>
+    </section>
+
+    <!-- Caixa de explicação pedagógica (acerto ou erro) -->
+    <div id="mensagem-feedback" class="feedback neutro" role="status" aria-live="polite">
+      Escolha uma peça abaixo (clicando nela) e depois toque no tabuleiro para encaixar, ou arraste a peça!
     </div>
 
-    <script src="game.js"></script>
-  </body>
+    <!-- Área principal do tabuleiro -->
+    <section class="area-tabuleiro">
+      <div id="grade-tabuleiro" class="grade-tabuleiro" role="grid" aria-label="Tabuleiro de frações"></div>
+    </section>
+
+    <!-- Bandeja com os 3 blocos disponíveis para encaixar -->
+    <section class="area-pecas" aria-label="Peças disponíveis">
+      <div class="instrucao-pecas">
+        <span>Suas 3 peças (toque para selecionar ou arraste):</span>
+        <button id="btn-limpar-selecao" class="btn-texto" type="button">Limpar seleção</button>
+      </div>
+      <div id="bandeja-pecas" class="bandeja-pecas"></div>
+    </section>
+
+    <!-- Tela final de resumo da partida -->
+    <section id="tela-final" class="tela-final oculto" aria-live="polite">
+      <h2 id="titulo-final">Fim de Jogo!</h2>
+      <p id="resumo-final" class="texto-final"></p>
+      <div class="placar-final">
+        <div class="item-placar">
+          <span>Pontuação Final</span>
+          <strong id="pontos-finais">0</strong>
+        </div>
+        <div class="item-placar">
+          <span>Rodadas Concluídas</span>
+          <strong id="rodadas-finais">0/8</strong>
+        </div>
+      </div>
+      <button id="btn-jogar-novamente" class="btn-primario btn-grande" type="button">Jogar Novamente</button>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
 </html>

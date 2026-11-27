@@ -1,16 +1,16 @@
 {
-  "slug": "meu-jogo",
-  "title": "Nome do meu jogo",
-  "author": "Seu nome",
-  "authorClass": "Sua turma",
-  "discipline": "Matemática",
-  "grades": ["6º", "7º"],
-  "tags": ["palavra-chave", "outra-palavra"],
-  "description": "Uma frase curta que explica o que o jogo ensina.",
-  "instructions": "Como jogar, em uma ou duas frases.",
-  "duration": 5,
+  "slug": "tabuleiro-rosa",
+  "title": "Tabuleiro Rosa",
+  "author": "Maria Clara",
+  "authorClass": "9B",
+  "discipline": "Robótica / Matemática",
+  "grades": ["6º ano", "7º ano", "8º ano", "9º ano"],
+  "tags": ["frações", "raciocínio lógico", "blocos", "matemática"],
+  "description": "Encaixe blocos rosa e brancos no tabuleiro para preencher a fração pedida em cada rodada e limpar linhas ou colunas inteiras.",
+  "instructions": "Toque em uma das 3 peças abaixo e clique no tabuleiro para encaixar (ou arraste a peça). Complete linhas ou colunas para liberar espaço e atinja a fração exata da meta!",
+  "duration": "3 min",
   "version": "1.0.0",
   "entry": "index.html",
   "cover": "cover.svg",
-  "createdAt": "2026-11-02"
+  "createdAt": "2026-11-27"
 }
